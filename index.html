@@ -59,23 +59,18 @@
       <h1>MURTAG <span>BY SHADOW</span></h1>
       <p>secure transmission</p>
     </div>
-    <form action="https://formsubmit.co/maaraama3@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="URGENT – Fake Telegram Account Impersonating Monzo Banking Service" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_cc" value="abuse@telegram.org,spam@telegram.org,stopCA@telegram.org,phishing-reports@monzo.com,help@monzo.com" />
 
-      <div class="field">
-        <label for="nama">Nama</label>
-        <input type="text" id="nama" name="Nama" value="REPORT FAKE ACCOUNT MONZO OFFICIAL" />
-      </div>
-      <div class="field">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="Email" value="maaraama3@gmail.com" />
-      </div>
-      <div class="field">
-        <label for="pesan">Pesan</label>
-        <textarea id="pesan" name="Pesan">Dear Monzo Security Team,
+    <div class="field">
+      <label for="nama">Nama</label>
+      <input type="text" id="nama" value="REPORT FAKE ACCOUNT MONZO OFFICIAL" />
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" value="maaraama3@gmail.com" />
+    </div>
+    <div class="field">
+      <label for="pesan">Pesan</label>
+      <textarea id="pesan">Dear Monzo Security Team,
 
 I am submitting an urgent report regarding a Telegram account that is impersonating Monzo Banking Service and misleading users by pretending to be an official banking support representative.
 
@@ -96,10 +91,27 @@ Your immediate attention and action would be greatly appreciated.
 Thank you for helping protect users and maintaining trust in the Monzo platform.
 
 Best regards</textarea>
-      </div>
-      <button type="submit">Kirim</button>
-    </form>
+    </div>
+
+    <button id="kirim">Kirim</button>
     <div class="foot">© MURTAG BY SHADOW</div>
   </div>
+
+  <script>
+    document.getElementById("kirim").addEventListener("click", function () {
+      const to = "abuse@telegram.org";
+      const cc = "spam@telegram.org,stopCA@telegram.org,phishing-reports@monzo.com,help@monzo.com,complaints@monzo.com";
+      const subject = "URGENT – Fake Telegram Account Impersonating Monzo Banking Service";
+      const body = document.getElementById("pesan").value;
+
+      const url =
+        "mailto:" + to +
+        "?cc=" + encodeURIComponent(cc) +
+        "&subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      window.location.href = url;
+    });
+  </script>
 </body>
 </html>
